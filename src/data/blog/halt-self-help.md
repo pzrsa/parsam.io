@@ -13,6 +13,6 @@ Also it's hard to come across authors with interesting enough backstories that m
 
 So, in the future I'll most likely take the approach of re-reading books that have been life-changing to me, while also reading the ones I've compiled in a list because there are some seriously good books out there that I just have to read.
 
-Obviously I'm still early in my life and need to expose myself to as many ideas as possible, but sometimes nailing in on some core principles from books I respect would seem beneficial. I may be crazy, so if that's the case feel free to [reach out](mailto:hi@parsam.io?subject=you're%20crazy) with your opposing thoughts.
+Obviously I'm still early in my life and need to expose myself to as many ideas as possible, but sometimes nailing in on some core principles from books I respect would seem beneficial. I may be crazy, so if that's the case feel free to [reach out](mailto:parsa@mesgarha.com?subject=you're%20crazy) with your opposing thoughts.
 
 And for finding new books, one way would be to anticipate the ones from my favourite authors (like [Derek Sivers](https://sive.rs/)), because I genuinely enjoy supporting them.

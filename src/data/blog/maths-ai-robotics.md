@@ -89,7 +89,7 @@ gifted by my CTO, not relevant to my studies, but it seems relevant in the age o
 
 it might seem like a lot, but keep in mind I'm not loading all of this suddenly into my brain, it's just the general path I'm headed towards with studying
 
-I hope it was useful! if there's anything you could suggest, do [dm me on twitter](https://x.com/pzrsaa) or [email me](mailto:hi@parsam.io).
+I hope it was useful! if there's anything you could suggest, do [dm me on twitter](https://x.com/pzrsaa) or [email me](mailto:parsa@mesgarha.com).
 
 ![](../../assets/blog/frankas-leave.png)
 (one of the robotic arms I work with is the [Franka FR3](https://franka.de/franka-research-3))
