@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import { ImageResponse } from "workers-og";
 import { Buffer } from "node:buffer";
+import { getPostCover, isBookPost } from "../../data/covers";
 
 const covers = import.meta.glob<string>("../../assets/blog/*", {
   eager: true,
@@ -34,6 +35,13 @@ export const GET: APIRoute = async ({ params, url }) => {
       coverDataUrl = `data:${mime};base64,${Buffer.from(buf).toString("base64")}`;
     }
   }
+
+  // Book covers are tall, so show the whole cover. Other covers stay square.
+  const image = isBookPost(post) ? await getPostCover(post) : undefined;
+  const coverHeight = image ? 480 : 360;
+  const coverWidth = image
+    ? Math.round((coverHeight * image.width) / image.height)
+    : 360;
 
   const leftPanel = {
     type: "div",
@@ -132,8 +140,8 @@ export const GET: APIRoute = async ({ params, url }) => {
               props: {
                 src: coverDataUrl,
                 style: {
-                  width: "360px",
-                  height: "360px",
+                  width: `${coverWidth}px`,
+                  height: `${coverHeight}px`,
                   objectFit: "cover",
                   border: "2px solid black",
                   boxShadow: "4px 4px 0 0 rgba(0,0,0,1)",
