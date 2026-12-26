@@ -13,7 +13,6 @@
     "@astrojs/preact": "^6.1.1",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "@linear/sdk": "^99.0.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.2",
     "markdown-it": "^15.0.3",
