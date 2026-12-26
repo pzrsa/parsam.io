@@ -3,7 +3,6 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "publish": "bun tools/publish.ts",
     "astro": "astro",
     "cf-typegen": "wrangler types"
   },
