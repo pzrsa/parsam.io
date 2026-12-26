@@ -20,8 +20,9 @@
     "markdown-it": "^15.0.3",
     "preact": "^11.0.2",
     "sanitize-html": "^2.18.1",
-    "tailwindcss": "^4.3.3",
-    "workers-og": "^0.0.27"
+    "satori": "0.15.2",
+    "sharp": "0.35.5",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",

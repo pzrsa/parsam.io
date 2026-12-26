@@ -1,47 +1,55 @@
-export const prerender = false;
-
-import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import type { APIRoute } from "astro";
-import { ImageResponse } from "workers-og";
-import { Buffer } from "node:buffer";
-import { getPostCover, isBookPost } from "../../data/covers";
+import { resolve } from "node:path";
+import satori from "satori";
+import sharp from "sharp";
+import { isBookPost } from "../../data/covers";
+import { getBlogPosts } from "../../data/utils";
 
-const covers = import.meta.glob<string>("../../assets/blog/*", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+// Drawn once at build time. Drawing on request ran over Cloudflare's processing
+// limit, so most requests failed.
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
 
-export const GET: APIRoute = async ({ params, url }) => {
-  const post = (await getCollection("blog")).find((p) => p.id === params.slug);
-  if (!post) return new Response("Not found", { status: 404 });
+const loadFont = async (weight: 400 | 700) => {
+  const res = await fetch(
+    `https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-${weight}-normal.woff`,
+  );
+  if (!res.ok) throw new Error(`Could not load Literata ${weight}`);
+  return {
+    name: "Literata",
+    data: await res.arrayBuffer(),
+    weight,
+    style: "normal" as const,
+  };
+};
 
-  const coverPath = post.data.cover
-    ? covers[`../../assets/blog/${post.data.cover}`]
-    : undefined;
+let fonts: ReturnType<typeof loadFont>[] | undefined;
 
-  let coverDataUrl: string | undefined;
-  if (coverPath) {
-    const res = await fetch(new URL(coverPath, url));
-    if (res.ok) {
-      const buf = await res.arrayBuffer();
-      const ext = coverPath.split(".").pop()?.toLowerCase();
-      const mime =
-        ext === "png"
-          ? "image/png"
-          : ext === "webp"
-            ? "image/webp"
-            : "image/jpeg";
-      coverDataUrl = `data:${mime};base64,${Buffer.from(buf).toString("base64")}`;
-    }
-  }
+// Book covers are tall, so show the whole cover. Other covers are cropped square.
+const loadCover = async (post: CollectionEntry<"blog">) => {
+  if (!post.data.cover) return undefined;
+  const file = resolve("src/assets/blog", post.data.cover);
+  const { data, info } = await sharp(file)
+    .rotate()
+    .resize(isBookPost(post) ? { height: 960 } : { width: 720, height: 720 })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  return {
+    src: `data:image/png;base64,${data.toString("base64")}`,
+    width: Math.round(info.width / 2),
+    height: Math.round(info.height / 2),
+  };
+};
 
-  // Book covers are tall, so show the whole cover. Other covers stay square.
-  const image = isBookPost(post) ? await getPostCover(post) : undefined;
-  const coverHeight = image ? 480 : 360;
-  const coverWidth = image
-    ? Math.round((coverHeight * image.width) / image.height)
-    : 360;
+export const GET: APIRoute = async ({ props }) => {
+  const { post } = props as { post: CollectionEntry<"blog"> };
+  const cover = await loadCover(post);
 
   const leftPanel = {
     type: "div",
@@ -68,7 +76,7 @@ export const GET: APIRoute = async ({ params, url }) => {
                 type: "h1",
                 props: {
                   style: {
-                    fontSize: coverDataUrl ? "42px" : "52px",
+                    fontSize: cover ? "42px" : "52px",
                     fontWeight: "700",
                     margin: "0",
                     lineHeight: "1.3",
@@ -130,18 +138,18 @@ export const GET: APIRoute = async ({ params, url }) => {
         backgroundColor: "#ffedd5",
         color: "black",
         fontFamily: "Literata",
-        gap: coverDataUrl ? "48px" : "0",
+        gap: cover ? "48px" : "0",
       },
-      children: coverDataUrl
+      children: cover
         ? [
             leftPanel,
             {
               type: "img",
               props: {
-                src: coverDataUrl,
+                src: cover.src,
                 style: {
-                  width: `${coverWidth}px`,
-                  height: `${coverHeight}px`,
+                  width: `${cover.width}px`,
+                  height: `${cover.height}px`,
                   objectFit: "cover",
                   border: "2px solid black",
                   boxShadow: "4px 4px 0 0 rgba(0,0,0,1)",
@@ -154,26 +162,15 @@ export const GET: APIRoute = async ({ params, url }) => {
     },
   };
 
-  return new ImageResponse(html, {
+  fonts ??= [loadFont(400), loadFont(700)];
+  const svg = await satori(html as any, {
     width: 1200,
     height: 600,
-    fonts: [
-      {
-        name: "Literata",
-        data: await fetch(
-          "https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-700-normal.woff",
-        ).then((res) => res.arrayBuffer()),
-        weight: 700,
-        style: "normal",
-      },
-      {
-        name: "Literata",
-        data: await fetch(
-          "https://cdn.jsdelivr.net/npm/@fontsource/literata/files/literata-latin-400-normal.woff",
-        ).then((res) => res.arrayBuffer()),
-        weight: 400,
-        style: "normal",
-      },
-    ],
+    fonts: await Promise.all(fonts),
+  });
+  const png = await sharp(Buffer.from(svg)).png().toBuffer();
+
+  return new Response(new Uint8Array(png), {
+    headers: { "Content-Type": "image/png" },
   });
 };

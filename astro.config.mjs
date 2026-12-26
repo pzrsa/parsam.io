@@ -23,6 +23,8 @@ export default defineConfig({
 
   adapter: cloudflare({
     imageService: "compile",
+    // Build static pages in Node, so share images can read covers from disk.
+    prerenderEnvironment: "node",
   }),
 
   markdown: {
