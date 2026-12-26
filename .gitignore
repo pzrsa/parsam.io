@@ -27,6 +27,3 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
-
-# personal publishing tools, kept on this Mac only
-/tools/
