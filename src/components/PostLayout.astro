@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
+import { Image } from "astro:assets";
 import Layout from "./Layout.astro";
 import Prose from "./Prose.astro";
 import TableOfContents from "./TableOfContents.astro";
 import NewsletterForm from "./NewsletterForm.astro";
 import PostImageZoom from "./PostImageZoom.astro";
+import { getPostCover, isBookPost } from "../data/covers";
 import { getBlogPosts, getPostDescription } from "../data/utils";
 
 interface Props {
@@ -14,6 +16,7 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
+const bookCover = isBookPost(post) ? await getPostCover(post) : undefined;
 
 const posts = await getBlogPosts();
 const index = posts.findIndex((p) => p.id === post.id);
@@ -34,26 +37,36 @@ const ogImage = new URL(
   post
 >
   <section>
-    <div class="mb-6">
-      <h1 id="top" class="mb-2 text-3xl font-bold sm:text-4xl">
-        {post.data.title}
-        <span class="font-medium">
-          {post.data.author ? ` (${post.data.author})` : ""}
-        </span>
-      </h1>
-      <div class="text-sm text-muted">
-        <time
-          datetime={post.data.date.toISOString().slice(0, 10)}
-          class="mr-4 inline-block"
-        >
-          {post.data.date.toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          })}
-        </time>
-        <TableOfContents title={post.data.title} headings={headings} />
+    <div class="mb-6 flex items-start gap-5">
+      <div class="min-w-0 flex-1">
+        <h1 id="top" class="mb-2 text-3xl font-bold sm:text-4xl">
+          {post.data.title}
+          <span class="font-medium">
+            {post.data.author ? ` (${post.data.author})` : ""}
+          </span>
+        </h1>
+        <div class="text-sm text-muted">
+          <time
+            datetime={post.data.date.toISOString().slice(0, 10)}
+            class="mr-4 inline-block"
+          >
+            {post.data.date.toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+          </time>
+          <TableOfContents title={post.data.title} headings={headings} />
+        </div>
       </div>
+      {bookCover && (
+        <Image
+          src={bookCover}
+          alt=""
+          height={432}
+          class="block h-28 w-auto flex-none sm:h-36"
+        />
+      )}
     </div>
     <div>
       <article>

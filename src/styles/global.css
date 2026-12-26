@@ -100,3 +100,22 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* A <summary> that sits in a line of text and keeps its triangle. */
+@utility summary-inline {
+  list-style-position: inside;
+  display: inline list-item;
+
+  /* Safari doesn't support that display value and gives the summary its own line. */
+  @supports not (display: inline list-item) {
+    display: inline-block;
+
+    &::before {
+      content: "▸ ";
+    }
+
+    details[open] > &::before {
+      content: "▾ ";
+    }
+  }
+}

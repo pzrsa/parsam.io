@@ -4,6 +4,7 @@ title: "The Psychology of Money"
 subtitle: "Timeless lessons on wealth, greed, and happiness"
 author: "Morgan Housel"
 description: "Doing well with money isn't necessarily about what you know. It's about how you behave. And behavior is hard to teach, even to really smart people. In The Psychology of Money, author Morgan Housel shares 19 short stories exploring the strange ways people think about money and teaches you how to make better sense of one of life's most important topics."
+cover: psychology-of-money-cover.jpg
 ---
 
 # Summary

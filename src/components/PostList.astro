@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { getPostCover, isBookPost } from "../data/covers";
 import { getBlogPosts, getPostExcerpt } from "../data/utils";
 
 interface Props {
@@ -13,16 +13,7 @@ const { count, showDates = false } = Astro.props;
 const posts = await getBlogPosts();
 const latestPosts = count ? posts.slice(0, count) : posts;
 
-const allImages = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/blog/**/*.{webp,jpg,jpeg,png,gif}",
-);
-const covers = await Promise.all(
-  latestPosts.map(async (post) => {
-    if (!post.data.cover) return undefined;
-    const loader = allImages[`/src/assets/blog/${post.data.cover}`];
-    return loader ? (await loader()).default : undefined;
-  }),
-);
+const covers = await Promise.all(latestPosts.map(getPostCover));
 ---
 
 <ul class:list={["flex flex-col not-prose", showDates ? "gap-2" : "gap-4"]}>
@@ -58,7 +49,12 @@ const covers = await Promise.all(
             class="post-body group/entry flex items-start gap-4 text-foreground no-underline max-[480px]:gap-3"
           >
             <span class="min-w-0 flex-1 wrap-anywhere">
-              <span class="post-link text-lg font-bold underline decoration-current/40 decoration-1 underline-offset-[0.15em] group-hover/entry:text-link-hover group-hover/entry:decoration-current group-focus-visible/entry:text-link-hover group-focus-visible/entry:decoration-current">
+              <span
+                class:list={[
+                  "post-link text-lg font-bold underline decoration-current/40 decoration-1 underline-offset-[0.15em] group-hover/entry:text-link-hover group-hover/entry:decoration-current group-focus-visible/entry:text-link-hover group-focus-visible/entry:decoration-current",
+                  isBookPost(post) && "italic",
+                ]}
+              >
                 {post.data.title}
               </span>
               {post.data.author && (
@@ -68,7 +64,15 @@ const covers = await Promise.all(
                 {getPostExcerpt(post)}
               </span>
             </span>
-            {cover && (
+            {cover && isBookPost(post) && (
+              <Image
+                src={cover}
+                alt=""
+                height={216}
+                class="block h-18 w-auto flex-none shadow-none transform-none"
+              />
+            )}
+            {cover && !isBookPost(post) && (
               <span class="post-cover block aspect-3/2 w-24 flex-none bg-foreground/3 max-[480px]:w-18">
                 <Image
                   src={cover}
