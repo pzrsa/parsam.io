@@ -12,7 +12,7 @@ it mainly comes down to one reason, and it's that it's all [too much, man](https
 
 ![](../../assets/blog/tired-boss.png)
 
-I already have enough efficiency boosts in my interactions with the computer. I use vim bindings, raycast, [link hints](https://lydell.github.io/LinkHints/) in my browser, [aerospace](https://github.com/nikitabobko/AeroSpace) as a window manager, I [type fast](https://monkeytype.com/profile/pzrsa), and the list goes on. I'm always looking for ways to reduce the time between thought > action > result.
+I already have enough efficiency boosts in my interactions with the computer. I use vim bindings, raycast, [link hints](https://lydell.github.io/LinkHints/) in my browser, [aerospace](https://github.com/nikitabobko/AeroSpace) as a window manager, I [type fast](https://monkeytype.com/profile/parsamesg), and the list goes on. I'm always looking for ways to reduce the time between thought > action > result.
 
 but at a certain point, I started to see diminishing returns. it was just a mental strain after a while. it becomes too much technology when I'm trying to live simpler.
 

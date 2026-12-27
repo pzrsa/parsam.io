@@ -4,7 +4,7 @@ title: "MechKeebs"
 cover: mechkeebs.jpg
 ---
 
-After [many months](https://github.com/pzrsa/mechkeebs/graphs/code-frequency), I finally managed to launch a personal project that helped me learn a bunch of [technologies](https://github.com/pzrsa/mechkeebs#technologies) I was interested in.
+After [many months](https://github.com/parsamesg/mechkeebs/graphs/code-frequency), I finally managed to launch a personal project that helped me learn a bunch of [technologies](https://github.com/parsamesg/mechkeebs#technologies) I was interested in.
 
 [MechKeebs](https://mechkeebs.com/) is (in short) a clone of [r/mk](https://www.reddit.com/r/MechanicalKeyboards) where users can post their mechanical keyboard.
 
@@ -52,7 +52,7 @@ Plus I definitely did not pick GCP because of obvious reasons.
 
 ## DigitalOcean + Dokku
 
-The most dev ops stuff I had done was doing a quick `git push` to Heroku to launch my crappy [Python web app](https://github.com/pzrsa/flaskify) back in the day.
+The most dev ops stuff I had done was doing a quick `git push` to Heroku to launch my crappy [Python web app](https://github.com/parsamesg/flaskify) back in the day.
 But this time, I was looking forward to finally getting my hands dirty with dev ops work. I had $100 in credits provided by the [GitHub Student Developer Pack](https://education.github.com/pack), so I was ready to use the [DigitalOcean](https://www.digitalocean.com/) + [Dokku](https://dokku.com/) combo.
 
 I also took the opportunity to learn Docker, which has been incredible. At the beginning I was paranoid about how Docker images actually work, mostly for security reasons. There were many instances where I nearly pushed some secrets up to [Docker Hub](https://hub.docker.com/), but I refactored my code to accommodate for that.

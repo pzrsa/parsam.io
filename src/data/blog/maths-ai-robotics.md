@@ -74,7 +74,7 @@ gifted by my CTO, not relevant to my studies, but it seems relevant in the age o
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) - the transformer architecture that changed everything
 - [An Image is Worth 16x16 Words (ViT)](https://research.google/blog/transformers-for-image-recognition-at-scale/) - transformers applied to vision
 - [Denoising Diffusion Probabilistic Models](https://hojonathanho.github.io/diffusion/) - the maths behind diffusion models
-- [π₀: A Vision-Language-Action Flow Model](https://www.pi.website/blog/pi0) - for one of my interviews with Yaak I had to study this paper and present it back to them. this is the first paper I ever read in my life, well written. [let me know](https://x.com/pzrsaa) if you're interested in seeing that presentation!
+- [π₀: A Vision-Language-Action Flow Model](https://www.pi.website/blog/pi0) - for one of my interviews with Yaak I had to study this paper and present it back to them. this is the first paper I ever read in my life, well written. [let me know](https://x.com/parsamesg) if you're interested in seeing that presentation!
 - [RT-2: Vision-Language-Action Models](https://robotics-transformer2.github.io/) - how vision-language models can directly output robot actions
 - [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/) - representing visuomotor policy as a diffusion process
 - [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT)](https://tonyzhaozh.github.io/aloha/) - action chunking with transformers, the method behind ALOHA
@@ -89,7 +89,7 @@ gifted by my CTO, not relevant to my studies, but it seems relevant in the age o
 
 it might seem like a lot, but keep in mind I'm not loading all of this suddenly into my brain, it's just the general path I'm headed towards with studying
 
-I hope it was useful! if there's anything you could suggest, do [dm me on twitter](https://x.com/pzrsaa) or [email me](mailto:parsa@mesgarha.com).
+I hope it was useful! if there's anything you could suggest, do [dm me on twitter](https://x.com/parsamesg) or [email me](mailto:parsa@mesgarha.com).
 
 ![](../../assets/blog/frankas-leave.png)
 (one of the robotic arms I work with is the [Franka FR3](https://franka.de/franka-research-3))

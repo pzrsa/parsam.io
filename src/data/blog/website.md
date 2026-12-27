@@ -22,7 +22,7 @@ Otherwise if you want to build a platform for decades to come, keep reading.
 
 # Backstory
 
-Before I started this website back in [February 2021](https://github.com/pzrsa/parsam.io/commit/7927cccdda9843bdc7c4b17ff80626516d628301), I was writing book notes as I was trying to make reading a habit. The best way to remember the takeaways was to just write it in my own words. Didn't have to be perfect, I just had to be able to explain it in 3 sentences.
+Before I started this website back in [February 2021](https://github.com/parsamesg/parsam.io/commit/7927cccdda9843bdc7c4b17ff80626516d628301), I was writing book notes as I was trying to make reading a habit. The best way to remember the takeaways was to just write it in my own words. Didn't have to be perfect, I just had to be able to explain it in 3 sentences.
 
 One of my favourite people, [Derek Sivers](https://sive.rs/) told me to build a site from scratch after I emailed him about the [note I wrote](https://parsam.io/anything-you-want) on his book [Anything You Want](https://sive.rs/a).
 
