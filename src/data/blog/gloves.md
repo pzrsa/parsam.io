@@ -153,7 +153,7 @@ What I usually do during teleoperation is if a movement is getting too awkward, 
  <source src="/blog/teleop-clutch.mp4" type="video/mp4"/>
 </video>
 
-I also pass the wrist position through a [1€ filter](https://gery.casiez.net/1euro/), which smooths more when my hand is moving slowly and relaxes when I move quickly. This removed most of the stationary jitter without making the controls feel delayed. Reminded me of mouse acceleration and my [computer gaming days](https://parsam.io/journey/), when I always disabled it to have a constant mouse accuracy.
+I also pass the wrist position through a [1€ filter](https://gery.casiez.net/1euro/), which smooths more when my hand is moving slowly and relaxes when I move quickly. This removed most of the stationary jitter without making the controls feel delayed. Reminded me of mouse acceleration and my [computer gaming days](https://parsamesg.com/journey/), when I always disabled it to have a constant mouse accuracy.
 
 ## Inverse Kinematics
 

@@ -16,7 +16,7 @@ I also liked hearing about the rivalry between OpenAI and Anthropic, and how it 
 
 People in the SF bubble really underestimated the response their technology would get outside of their circles. The day before ChatGPT came out, people at OpenAI were betting on how many users it would get, and most of them said between ten and fifty thousand (Sama had the highest guess at a million). Hackers had already been playing around with GPT-3 since 2020, but [to everyone else it seemed like a toy](<https://x.com/paulg/status/1284733103391612928>), so I kinda get why they guessed so low. But suddenly it got huge buzz from Japan, then Europe, and then it blew up into what we know today, making it synonymous with LLMs.
 
-What's interesting is how much overlap this story has with [my time at Google](<https://parsam.io/journey#the-google-years>), and how it was all happening underneath my feet. There's a whole chapter on how Google panicked after ChatGPT came out, but on the Chrome side it was generally just another day, so I can only imagine how hectic it was for the people working on it.
+What's interesting is how much overlap this story has with [my time at Google](<https://parsamesg.com/journey#the-google-years>), and how it was all happening underneath my feet. There's a whole chapter on how Google panicked after ChatGPT came out, but on the Chrome side it was generally just another day, so I can only imagine how hectic it was for the people working on it.
 
 Even Sergey Brin came out of retirement to go full founder mode.
 

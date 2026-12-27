@@ -6,7 +6,7 @@ cover: tesla-badge.jpeg
 
 ![](../../assets/blog/tesla-badge.jpeg)
 
-after [almost 2 years](https://parsam.io/tesla) at Tesla, I decided to part ways ~2 weeks ago (my last actual day was Jan 30).
+after [almost 2 years](https://parsamesg.com/tesla) at Tesla, I decided to part ways ~2 weeks ago (my last actual day was Jan 30).
 
 my first day, April 2024:
 
@@ -28,6 +28,6 @@ I wanted to take on a new challenge, especially in the field of AI and robotics.
 
 my job will be to get robots to understand and interact with the world around them, hopefully replacing me. I think we're at a pivotal point in robotics right now where they've gone from being brittle and domain-specific to becoming general-purpose (a la [Physical Intelligence](https://www.pi.website/)).
 
-looking back it's quite surreal to see the progress I've made from Google -> Tesla -> Yaak and I'm still [22](https://parsam.io/22). titles are meaningless but getting to senior is still something to be proud of.
+looking back it's quite surreal to see the progress I've made from Google -> Tesla -> Yaak and I'm still [22](https://parsamesg.com/22). titles are meaningless but getting to senior is still something to be proud of.
 
 excited to see what the future holds!

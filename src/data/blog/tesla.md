@@ -8,7 +8,7 @@ I'm pleased to share I joined Tesla! This will be a huge leap in my professional
 
 ![](../../assets/blog/welcome-tesla.png)
 
-Two years ago, I got my first ever job as a Software Engineer at one of the best tech companies in the world - [Google](https://parsam.io/joined-google). I genuinely can't believe I worked there, especially alongside some fantastic people who I learned so much from. It was truly a once in a lifetime opportunity.
+Two years ago, I got my first ever job as a Software Engineer at one of the best tech companies in the world - [Google](https://parsamesg.com/joined-google). I genuinely can't believe I worked there, especially alongside some fantastic people who I learned so much from. It was truly a once in a lifetime opportunity.
 
 But all great things often come to an end :(
 

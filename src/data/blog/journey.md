@@ -92,7 +92,7 @@ Through this newfound interest in reading, I discovered a man who'd change my li
 
 I read his book [_Anything You Want_](https://sive.rs/a) after seeing it in an [Ali Abdaal video](https://www.youtube.com/watch?v=hv1gOEY3cs4&t=376s). I loved it - it was packed with lessons about life and business.
 
-The first ever book note I wrote was on _Anything You Want_ ([link](https://parsam.io/anything-you-want)).
+The first ever book note I wrote was on _Anything You Want_ ([link](https://parsamesg.com/anything-you-want)).
 
 I checked out Derek's website and emailed him a novel of my life story, not expecting a response. To my surprise, he replied. After a few exchanges, I mentioned I'd built a website using Webflow, costing $16 monthly.
 
@@ -103,7 +103,7 @@ This is what he said:
 > Start simple from before you even begin : stay simple in how you think of it, and how you make it. Don't let people tell you it needs to be any more complex than this.
 > Create one new folder on your computer called "website" and do everything I say below in that folder.
 
-He gave me a step-by-step guide on building a website from scratch using pure HTML/CSS. Mind blown, I immediately switched to hosting on [GitHub Pages](https://pages.github.com/), and my new open source website was [born](https://github.com/parsamesg/parsam.io/commit/7927cccdda9843bdc7c4b17ff80626516d628301).
+He gave me a step-by-step guide on building a website from scratch using pure HTML/CSS. Mind blown, I immediately switched to hosting on [GitHub Pages](https://pages.github.com/), and my new open source website was [born](https://github.com/parsamesg/parsamesg.com/commit/7927cccdda9843bdc7c4b17ff80626516d628301).
 
 One of his pieces of advice stuck with me:
 

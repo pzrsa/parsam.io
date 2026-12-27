@@ -6,7 +6,7 @@ cover: netnewswire.png
 
 I love the open web, and by extension, I love what [RSS](https://en.wikipedia.org/wiki/RSS) stands for: ~~Really Simple Syndication~~ freedom.
 
-To put it simply, RSS allows you to synthesise everything into a single feed. Lets say you enjoyed reading a blog post and want to see more in the future, you would add their RSS feed, like [parsam.io/rss.xml](https://parsam.io/rss.xml) (great guy), and see future posts.
+To put it simply, RSS allows you to synthesise everything into a single feed. Lets say you enjoyed reading a blog post and want to see more in the future, you would add their RSS feed, like [parsamesg.com/rss.xml](https://parsamesg.com/rss.xml) (great guy), and see future posts.
 
 The beauty is that it's a standard format, so you have complete freedom to use whatever RSS client you want to read it. Your subscriptions don't need to be tied to an account, it could literally just be a list of links you keep handy to port between different clients.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://parsam.io/sitemap-index.xml
+Sitemap: https://parsamesg.com/sitemap-index.xml

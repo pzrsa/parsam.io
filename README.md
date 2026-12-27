@@ -1,1 +1,1 @@
-# parsam.io
+# parsamesg.com

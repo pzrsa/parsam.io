@@ -3,7 +3,7 @@ date: "2025-10-01"
 title: "Cool Things #2"
 ---
 
-welcome to the second edition of cool things. you can check out the [first edition](https://parsam.io/ct-1) if you missed that one.
+welcome to the second edition of cool things. you can check out the [first edition](https://parsamesg.com/ct-1) if you missed that one.
 
 - [My Approach to Building Large Technical Projects - Mitchell Hashimoto](https://mitchellh.com/writing/building-large-technical-projects) - big fan of Mitchell's work on [Ghostty](https://ghostty.org/), and I found this post to be a good reminder that perfection can be the enemy of progress. Getting the demo out is more important than anything else to validate an idea.
 - [David Lynch's LA house](https://www.wallpaper.com/design-interiors/david-lynch-house-los-angeles-for-sale) - David Lynch's aesthetic is absolutely beautiful and one of a kind.

@@ -10,7 +10,7 @@ cover: deleted-hinge-account.jpeg
 
 For the majority of my life, I had the identity of being somewhat of a purist. I didn't have my first sip of alcohol till last year, nor gone to the club till earlier this year (I live in Berlin so it was inevitable). In general I was against a lot of things that I felt did not have a meaningful impact on my life, but also because I never deemed myself cool enough to do them.
 
-As I've gotten older (I [turned 22](https://parsam.io/22) 2 days ago), I've become more lax with these strict rules. I think having these "streaks" of not doing something was dumb. I remember telling myself "☝️🤓 I will have my first glass of alcohol with that special someone". I had my first pint with my dad, and that brought me joy more than anything in the world.
+As I've gotten older (I [turned 22](https://parsamesg.com/22) 2 days ago), I've become more lax with these strict rules. I think having these "streaks" of not doing something was dumb. I remember telling myself "☝️🤓 I will have my first glass of alcohol with that special someone". I had my first pint with my dad, and that brought me joy more than anything in the world.
 
 Many of my friends turn to me for advice (though I'm not sure why), and I feel like it should be a duty of mine to provide them evidence based on actual experiences. If I have no skin in the game, then I'm basing them off of what others say. This has worked well for a while, but I should start basing decisions on my own judgement.
 
@@ -25,7 +25,7 @@ This brings us to the topic of dating apps, a so called necessary evil that I've
 
 # I thought it'd be a good idea
 
-Here's the thing though, I started working at 18, and most of the people in my daily life are much older than me. So when I [moved to Berlin last year](https://parsam.io/tesla) on my own, this put me in a rather unique position for my age. I don't know a single other 22 year old besides my friend who's interning at Tesla. I'm always the youngest in the environments I’m in.
+Here's the thing though, I started working at 18, and most of the people in my daily life are much older than me. So when I [moved to Berlin last year](https://parsamesg.com/tesla) on my own, this put me in a rather unique position for my age. I don't know a single other 22 year old besides my friend who's interning at Tesla. I'm always the youngest in the environments I’m in.
 
 It also doesn't help that I look and behave much older than my age. Funnily enough, not a single person has guessed my age correctly, they always overestimate by at least 3 years. One guy even thought I was 30! I don't even think I look older, maybe it's because my Persian genetics in the western world makes me seem older.
 

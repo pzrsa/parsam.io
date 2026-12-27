@@ -6,7 +6,7 @@ cover: pim-dl-papers.jpeg
 
 ![](../../assets/blog/pim-dl-papers.jpeg)
 
-last week I shared that [I left Tesla](https://parsam.io/yaak) to pivot into AI and robotics at [Yaak AI](https://yaak.ai).
+last week I shared that [I left Tesla](https://parsamesg.com/yaak) to pivot into AI and robotics at [Yaak AI](https://yaak.ai).
 
 naturally, people were curious as to how I'm planning to learn these new topics, because I've never formally studied them before. most of my work as a software engineer hasn't required any formal knowledge in maths, nor knowledge in AI to use LLMs.
 

@@ -62,4 +62,4 @@ Prior to this, it was the Rolex Explorer 214270. As you can probably tell, there
 
 You probably noticed the recurring theme across all my watches: they're made by Japanese companies.
 
-Honestly though, I have no real conclusion. I just wanted to say I hope you enjoyed the glimpse into one of the hobbies I'm super passionate about. I'll definitely be updating the blog with any new timepieces (one day the Sinn 556A!), so keep an eye out on that by subscribing to my [RSS](https://parsam.io/rss.xml) feed.
+Honestly though, I have no real conclusion. I just wanted to say I hope you enjoyed the glimpse into one of the hobbies I'm super passionate about. I'll definitely be updating the blog with any new timepieces (one day the Sinn 556A!), so keep an eye out on that by subscribing to my [RSS](https://parsamesg.com/rss.xml) feed.

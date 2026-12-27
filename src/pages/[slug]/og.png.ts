@@ -114,7 +114,7 @@ export const GET: APIRoute = async ({ props }) => {
                     fontSize: "18px",
                     fontWeight: "400",
                   },
-                  children: "parsam.io",
+                  children: "parsamesg.com",
                 },
               },
             ],

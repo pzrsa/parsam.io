@@ -11,7 +11,7 @@ import remarkMediaCaptions from "./src/plugins/remark-media-captions.mjs";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://parsam.io",
+  site: "https://parsamesg.com",
 
   vite: {
     plugins: [tailwindcss()],
