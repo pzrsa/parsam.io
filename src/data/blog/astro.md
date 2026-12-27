@@ -16,7 +16,7 @@ Now after switching to Astro, the only injected script I ship is [Vercel Web Ana
 
 Initially I also attempted to try out [Cloudflare Pages](https://pages.cloudflare.com/), but went back to [Vercel](https://vercel.com/) for convenience sake. I think Vercel has done a great job on their platform's UI.
 
-The [migration](https://docs.astro.build/en/guides/migrate-to-astro/from-nextjs/) process was smooth for a relatively simple site like [mine](https://github.com/parsamesg/parsamesg.com/pull/10).
+The [migration](https://docs.astro.build/en/guides/migrate-to-astro/from-nextjs/) process was smooth for a relatively simple site like [mine](https://github.com/parsamesg/website/pull/10).
 # Content collections
 Using [content collections](https://docs.astro.build/en/guides/content-collections/) meant I no longer have to manually write code to retrieve and process my markdown posts.
 

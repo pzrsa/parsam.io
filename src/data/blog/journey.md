@@ -103,7 +103,7 @@ This is what he said:
 > Start simple from before you even begin : stay simple in how you think of it, and how you make it. Don't let people tell you it needs to be any more complex than this.
 > Create one new folder on your computer called "website" and do everything I say below in that folder.
 
-He gave me a step-by-step guide on building a website from scratch using pure HTML/CSS. Mind blown, I immediately switched to hosting on [GitHub Pages](https://pages.github.com/), and my new open source website was [born](https://github.com/parsamesg/parsamesg.com/commit/7927cccdda9843bdc7c4b17ff80626516d628301).
+He gave me a step-by-step guide on building a website from scratch using pure HTML/CSS. Mind blown, I immediately switched to hosting on [GitHub Pages](https://pages.github.com/), and my new open source website was [born](https://github.com/parsamesg/website/commit/7927cccdda9843bdc7c4b17ff80626516d628301).
 
 One of his pieces of advice stuck with me:
 
