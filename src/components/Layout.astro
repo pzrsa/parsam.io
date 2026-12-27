@@ -1,7 +1,9 @@
 ---
 import "../styles/global.css";
 import Nav from "./Nav.astro";
+import Footer from "./Footer.astro";
 import { Font } from "astro:assets";
+import { siteDescription } from "../data/utils";
 
 interface Props {
   title?: string;
@@ -12,11 +14,9 @@ interface Props {
 }
 
 const baseTitle = "Parsa Mesgarha";
-const defaultDescription =
-  "Senior Machine Learning Engineer at Yaak AI, working on getting robots to understand and interact with the world around them";
 
 const { title, image, post, date } = Astro.props;
-const description = Astro.props.description || defaultDescription;
+const description = Astro.props.description || siteDescription;
 
 const fullTitle = title ? `${title} - ${baseTitle}` : baseTitle;
 ---
@@ -64,5 +64,6 @@ const fullTitle = title ? `${title} - ${baseTitle}` : baseTitle;
   <body class="max-w-2xl mx-auto px-4 py-5 sm:px-6 sm:py-8">
     <Nav />
     <slot />
+    <Footer />
   </body>
 </html>

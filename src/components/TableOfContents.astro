@@ -2,29 +2,38 @@
 import type { MarkdownHeading } from "astro";
 
 interface Props {
-  title: string;
   headings: MarkdownHeading[];
 }
 
-const { title, headings } = Astro.props;
+const { headings } = Astro.props;
 const top = Math.min(...headings.map((heading) => heading.depth));
 const entries = headings.filter((heading) => heading.depth <= top + 1);
 ---
 
-{entries.length >= 3 && (
-  <details class="not-prose inline text-sm">
-    <summary class="summary-inline cursor-pointer whitespace-nowrap text-muted hover:text-foreground">
-      contents
-    </summary>
-    <ul class="mt-3 space-y-2 leading-relaxed">
-      <li>
-        <a href="#top">{title}</a>
-      </li>
-      {entries.map((heading) => (
-        <li class={heading.depth === top ? "" : "pl-4"}>
-          <a href={"#" + heading.slug}>{heading.text}</a>
-        </li>
-      ))}
-    </ul>
-  </details>
-)}
+{
+  entries.length >= 3 && (
+    <nav
+      aria-labelledby="contents-title"
+      class="not-prose mb-8 border-l border-foreground/18 pl-4"
+    >
+      <p id="contents-title" class="mb-2 label text-muted">
+        contents
+      </p>
+      <ul class="space-y-1.5 text-[15px] leading-snug">
+        {entries.map((heading) => (
+          <li class={heading.depth === top ? "" : "pl-4"}>
+            <a
+              href={"#" + heading.slug}
+              class:list={[
+                "text-link hover:text-link-hover",
+                heading.depth !== top && "font-normal",
+              ]}
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

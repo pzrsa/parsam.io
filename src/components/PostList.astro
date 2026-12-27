@@ -1,92 +1,65 @@
 ---
-import { Image } from "astro:assets";
-import { getPostCover, isBookPost } from "../data/covers";
+import { isBookPost } from "../data/covers";
 import { getBlogPosts, getPostExcerpt } from "../data/utils";
+import SectionLabel from "./SectionLabel.astro";
 
 interface Props {
   count?: number;
   showDates?: boolean;
+  exclude?: string[];
 }
 
-const { count, showDates = false } = Astro.props;
+const { count, showDates = false, exclude = [] } = Astro.props;
 
-const posts = await getBlogPosts();
-const latestPosts = count ? posts.slice(0, count) : posts;
-
-const covers = await Promise.all(latestPosts.map(getPostCover));
+const posts = (await getBlogPosts()).filter(
+  (post) => !exclude.includes(post.id),
+);
+const shown = count ? posts.slice(0, count) : posts;
 ---
 
-<ul class:list={["flex flex-col not-prose", showDates ? "gap-2" : "gap-4"]}>
-  {latestPosts.map((post, i) => {
-    const cover = covers[i];
-    const year = post.data.date.getFullYear();
-    const firstForYear =
-      !latestPosts[i - 1] ||
-      latestPosts[i - 1].data.date.getFullYear() !== year;
-    const lastForYear =
-      !latestPosts[i + 1] ||
-      latestPosts[i + 1].data.date.getFullYear() !== year;
+<ul class="not-prose flex flex-col">
+  {
+    shown.map((post, i) => {
+      const year = post.data.date.getFullYear();
+      const firstForYear =
+        !shown[i - 1] || shown[i - 1].data.date.getFullYear() !== year;
 
-    return (
-      <li>
-        {showDates && firstForYear && (
-          <span class="mb-3 flex justify-end text-sm font-bold">{year}</span>
-        )}
-        <div class:list={["post-row", showDates && lastForYear && "mb-4"]}>
-          {showDates && (
-            <time
-              datetime={post.data.date.toISOString().slice(0, 10)}
-              class="mb-1.5 block text-right text-sm text-muted"
-            >
-              {post.data.date.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-              })}
-            </time>
+      return (
+        <li>
+          {showDates && firstForYear && (
+            <SectionLabel as="p" class:list={["mb-2", i > 0 && "mt-8"]}>
+              {year}
+            </SectionLabel>
           )}
-          <a
-            href={`/${post.id}`}
-            class="post-body group/entry flex items-start gap-4 text-foreground no-underline max-[480px]:gap-3"
-          >
-            <span class="min-w-0 flex-1 wrap-anywhere">
-              <span
-                class:list={[
-                  "post-link text-lg font-bold underline decoration-current/40 decoration-1 underline-offset-[0.15em] group-hover/entry:text-link-hover group-hover/entry:decoration-current group-focus-visible/entry:text-link-hover group-focus-visible/entry:decoration-current",
-                  isBookPost(post) && "italic",
-                ]}
+          <div class="flex items-baseline justify-between gap-4 pt-2">
+            <span class="min-w-0 wrap-anywhere">
+              <a
+                href={`/${post.id}`}
+                class:list={["no-underline hover:underline", isBookPost(post) && "italic"]}
               >
                 {post.data.title}
-              </span>
+              </a>
               {post.data.author && (
-                <span class="text-sm"> ({post.data.author})</span>
+                <span class="text-sm text-muted"> ({post.data.author})</span>
               )}
-              <span class="mt-1.5 line-clamp-2 text-sm leading-normal font-normal text-muted">
-                {getPostExcerpt(post)}
-              </span>
             </span>
-            {cover && isBookPost(post) && (
-              <Image
-                src={cover}
-                alt=""
-                height={216}
-                class="block h-18 w-auto flex-none shadow-none transform-none"
-              />
-            )}
-            {cover && !isBookPost(post) && (
-              <span class="post-cover block aspect-3/2 w-24 flex-none bg-foreground/3 max-[480px]:w-18">
-                <Image
-                  src={cover}
-                  alt=""
-                  width={240}
-                  height={160}
-                  fit="cover"
-                  class="block h-full w-full object-cover shadow-none transform-none"
-                />
-              </span>
-            )}
-          </a>
-        </div>
-      </li>
-    );
-  })}
+            <time
+              datetime={post.data.date.toISOString().slice(0, 10)}
+              class="flex-none label text-muted"
+            >
+              {post.data.date.toLocaleDateString(
+                "en-GB",
+                showDates
+                  ? { day: "numeric", month: "short" }
+                  : { month: "short", year: "numeric" },
+              )}
+            </time>
+          </div>
+          <p class="mt-1 mb-2 line-clamp-2 text-sm leading-normal text-muted sm:pr-24">
+            {getPostExcerpt(post)}
+          </p>
+        </li>
+      );
+    })
+  }
 </ul>

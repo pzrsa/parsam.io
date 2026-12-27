@@ -1,25 +1,21 @@
----
-import name from "../assets/name.svg";
-
-const mask = `url(${name.src}) no-repeat left center / contain`;
----
-
 <nav
   aria-label="Main navigation"
-  class="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-2 border-foreground py-2"
+  class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-0 py-2 sm:gap-x-4"
 >
-  <div class="shrink-0 py-2">
-    <a href="/" class="block hover:opacity-80">
-      <span
-        role="img"
-        aria-label="Parsa Mesgarha"
-        class="block bg-foreground h-4.5 sm:h-5 aspect-1601/155"
-        style={`mask: ${mask}; -webkit-mask: ${mask};`}
-      ></span>
+  <a href="/" class="py-2 font-semibold no-underline hover:underline">Parsa Mesgarha</a>
+  <!-- The same thin line the section labels have, running from the name to the links. -->
+  <span aria-hidden="true" class="label-line max-[359px]:hidden"></span>
+  <div class="label ml-auto flex items-center gap-3 py-2 sm:gap-4">
+    <a href="/blog" class="font-normal no-underline hover:underline">blog</a>
+    <a href="/subscribe" class="font-normal no-underline hover:underline">
+      subscribe
     </a>
-  </div>
-  <div class="flex items-center gap-4 py-2">
-    <a href="/blog">blog</a>
-    <a href="https://parsam.substack.com/subscribe">subscribe</a>
+    <a
+      href="https://x.com/intent/follow?screen_name=parsamesg"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="X (Twitter)"
+      class="-mx-2 px-2 font-normal no-underline hover:underline">X</a
+    >
   </div>
 </nav>

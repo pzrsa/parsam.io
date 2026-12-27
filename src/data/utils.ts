@@ -3,13 +3,16 @@ import MarkdownIt from "markdown-it";
 
 const markdown = new MarkdownIt({ html: true });
 
+export const siteDescription =
+  "Senior Machine Learning Engineer at Yaak AI, working on getting robots to understand and interact with the world around them";
+
 export const getBlogPosts = async () => {
   const posts = await getCollection("blog");
   posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   return posts;
 };
 
-export const getPostExcerpt = (post: CollectionEntry<"blog">) => {
+export const getPostExcerpt = (post: CollectionEntry<"blog">, max = 160) => {
   const text = markdown
     .parse(post.body ?? "", {})
     .flatMap((token, index, tokens) =>
@@ -31,8 +34,8 @@ export const getPostExcerpt = (post: CollectionEntry<"blog">) => {
     .replace(/\s+/g, " ")
     .trim();
 
-  if (text.length <= 160) return text;
-  return `${text.slice(0, 160).replace(/\s+\S*$/, "")}…`;
+  if (text.length <= max) return text;
+  return `${text.slice(0, max).replace(/\s+\S*$/, "")}…`;
 };
 
 export const getPostDescription = (post: CollectionEntry<"blog">) =>

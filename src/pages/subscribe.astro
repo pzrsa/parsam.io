@@ -1,0 +1,17 @@
+---
+import Layout from "../components/Layout.astro";
+---
+
+<Layout title="Subscribe" image={new URL("/subscribe.png", Astro.url)}>
+  <main>
+    <h1 class="mb-6 text-2xl font-bold">subscribe</h1>
+    <!-- Substack's own sign-up box. Its colours are set on the Substack profile. -->
+    <iframe
+      src="https://parsam.substack.com/embed"
+      title="Subscribe by email"
+      width="480"
+      height="320"
+      class="mx-auto mt-10 block w-full max-w-[480px] border border-foreground/18"
+    ></iframe>
+  </main>
+</Layout>

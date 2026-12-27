@@ -9,6 +9,8 @@ const blog = defineCollection({
     author: z.string().optional(),
     description: z.string().optional(),
     cover: z.string().optional(),
+    // Which part of the cover to keep when it is cropped. Middle by default.
+    coverPosition: z.enum(["top", "bottom", "left", "right"]).optional(),
   }),
 });
 

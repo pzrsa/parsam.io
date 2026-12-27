@@ -1,36 +1,36 @@
 ---
 import Layout from "../components/Layout.astro";
-import { getCollection } from "astro:content";
 import me from "../assets/avatar.webp";
 import Prose from "../components/Prose.astro";
-import Listening from "../components/Listening.astro";
-import FavouriteAlbums from "../components/FavouriteAlbums.astro";
-import MediaRow from "../components/MediaRow.astro";
 import PostList from "../components/PostList.astro";
+import { getBlogPosts } from "../data/utils";
+import { getPostClip, getPostCover } from "../data/covers";
+import { Image, getImage } from "astro:assets";
+import SectionLabel from "../components/SectionLabel.astro";
 
-const books = (await getCollection("books")).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title, "en"),
+// Hand-picked posts, by slug.
+const picks = ["gloves", "maths-ai-robotics", "journey"];
+
+const posts = await getBlogPosts();
+
+const selected = await Promise.all(
+  picks.map(async (slug) => {
+    const post = posts.find(({ id }) => id === slug);
+    if (!post) throw new Error(`No post called ${slug}`);
+    const cover = await getPostCover(post);
+    const clip = getPostClip(post);
+    // A moving card shows the still cover until the clip has loaded.
+    const poster =
+      clip && cover
+        ? (await getImage({ src: cover, width: 480, height: 320, fit: "cover" }))
+            .src
+        : undefined;
+    return { post, cover, clip, poster };
+  }),
 );
-
-const primaryLinks = [
-  ["twitter/x", "https://x.com/intent/follow?screen_name=parsamesg"],
-  ["linkedin", "https://www.linkedin.com/in/parsamesgarha"],
-  ["github", "https://github.com/parsamesg"],
-  ["youtube", "https://www.youtube.com/@parsamesg"],
-];
-
-const moreLinks = [
-  ["substack", "https://parsam.substack.com"],
-  ["letterboxd", "https://letterboxd.com/parsamesg/"],
-  ["instagram", "https://www.instagram.com/parsamesgarha"],
-  ["last.fm", "https://www.last.fm/user/pzrsa"],
-  ["spotify", "https://open.spotify.com/user/e4ebkdi70a4wu03jwbwrglzhk"],
-  ["source code", "https://github.com/parsamesg/website"],
-  ["monkeytype", "https://monkeytype.com/profile/parsamesg"],
-];
 ---
 
-<Layout image={new URL("home.png", Astro.url)}>
+<Layout image={new URL("/home.png", Astro.url)}>
   <main>
     <h1 class="sr-only">Parsa Mesgarha</h1>
 
@@ -53,15 +53,13 @@ const moreLinks = [
     <Prose class="prose-p:first:mt-0">
       <p>
         I’m a Senior Machine Learning Engineer at{" "}
-        <a href="https://www.yaak.ai/" target="_blank">
-          Yaak
-        </a>
-        , where I lead all robotics work, from hardware and data collection to
-        training models and deploying them on robots.
+        <a href="https://www.yaak.ai/" target="_blank">Yaak</a>, where I lead
+        all robotics work, from hardware and data collection to training models
+        and deploying them on robots.
       </p>
       <p>
         Before that I was at{" "}
-        <span class="prose-a:text-tesla-red! dark:prose-a:text-red-500!">
+        <span class="prose-a:text-tesla-red!">
           <a href="https://www.tesla.com/" target="_blank">
             Tesla
           </a>
@@ -76,18 +74,10 @@ const moreLinks = [
           <span class="text-google-red">e</span>
         </a>{" "}
         at 18 in London, working on{" "}
-        <a href="https://www.chromium.org/Home/" target="_blank">
-          Chrome
-        </a>
-        ,{" "}
-        <a href="https://source.android.com/" target="_blank">
-          Android
-        </a>{" "}
+        <a href="https://www.chromium.org/Home/" target="_blank">Chrome</a>,{" "}
+        <a href="https://source.android.com/" target="_blank">Android</a>{" "}
         and{" "}
-        <a href="https://web.dev/" target="_blank">
-          the web platform
-        </a>
-        .
+        <a href="https://web.dev/" target="_blank">the web platform</a>.
       </p>
       <p>
         Born in England to Persian parents, grew up in London, now living in
@@ -99,88 +89,81 @@ const moreLinks = [
         meeting new people.
       </p>
     </Prose>
-    <nav aria-label="Social links" class="mt-3 text-sm">
-      {primaryLinks.map(([label, href]) => (
-        <a
-          href={href}
-          target="_blank"
-          class="mr-3 inline-block py-2 text-link hover:text-link-hover focus-visible:text-link-hover sm:mr-4"
-        >
-          {label}
-        </a>
-      ))}
-      <details id="more-links" class="inline-block align-baseline open:inline">
-        <summary class="summary-inline cursor-pointer whitespace-nowrap py-2 text-muted hover:text-foreground">
-          more
-        </summary>
-        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 whitespace-normal">
-          {moreLinks.map(([label, href]) => (
-            <li>
-              <a
-                href={href}
-                target="_blank"
-                class="inline-block py-1 text-link hover:text-link-hover focus-visible:text-link-hover"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-    </nav>
 
-    <section
-      aria-labelledby="writing-title"
-      class="mt-8 border-t-2 border-foreground pt-4"
-    >
-      <h2 id="writing-title" class="mb-4 text-xl font-bold">
-        recent
-      </h2>
-      <PostList count={5} />
-      <p class="mt-4 font-bold">
-        <a href="/blog">view all →</a>
+    <section aria-labelledby="selected-title" class="mt-12">
+      <SectionLabel id="selected-title" class="mb-4">
+        selected works
+      </SectionLabel>
+      <ul class="grid gap-x-4 gap-y-5 sm:grid-cols-3">
+        {
+          selected.map(({ post, cover, clip, poster }) => (
+            <li class="flex gap-3 sm:flex-col sm:gap-2">
+              {(clip || cover) && (
+                <a
+                  href={`/${post.id}`}
+                  tabindex="-1"
+                  aria-hidden="true"
+                  class="block w-28 flex-none sm:w-full"
+                >
+                  {clip ? (
+                    <video
+                      src={clip}
+                      poster={poster}
+                      autoplay
+                      muted
+                      loop
+                      playsinline
+                      preload="metadata"
+                      data-clip
+                      class="block aspect-3/2 w-full object-cover"
+                    />
+                  ) : (
+                    cover && (
+                      <Image
+                        src={cover}
+                        alt=""
+                        width={480}
+                        class="block aspect-3/2 w-full object-cover"
+                        style={`object-position: ${post.data.coverPosition ?? "center"}`}
+                      />
+                    )
+                  )}
+                </a>
+              )}
+              <div class="min-w-0">
+                <a href={`/${post.id}`} class="text-sm leading-snug no-underline hover:underline">
+                  {post.data.title}
+                </a>
+                <p class="mt-1 label text-muted">
+                  {post.data.date.getFullYear()}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="writing-title" class="mt-12">
+      <SectionLabel id="writing-title" class="mb-2">recent</SectionLabel>
+      <PostList count={5} exclude={picks} />
+      <p class="mt-3 label">
+        <a href="/blog" class="font-normal no-underline hover:underline">
+          view all →
+        </a>
       </p>
     </section>
-
-    <section
-      aria-labelledby="listening-title"
-      class="mt-8 min-w-0 border-t-2 border-foreground pt-4"
-    >
-      <h2 id="listening-title" class="mb-4 text-base font-semibold">
-        listening
-      </h2>
-      <Listening server:defer>
-        <p slot="fallback" class="text-xs text-muted">
-          loading listening history…
-        </p>
-      </Listening>
-    </section>
-
-    <div class="mt-8 grid gap-9 sm:grid-cols-2 sm:gap-8">
-      <section aria-labelledby="books-title" class="min-w-0">
-        <h2 id="books-title" class="mb-4 text-base font-semibold">
-          favourite books
-        </h2>
-        <ul class="space-y-3 text-sm leading-relaxed">
-          {books.map(({ id, data: book }) => (
-            <li>
-              <MediaRow
-                href={
-                  book.notesSlug
-                    ? "/" + book.notesSlug
-                    : "https://books.google.com/books?id=" + id
-                }
-                title={book.title}
-                subtitle={book.author}
-                image={`https://books.google.com/books/content?id=${id}&printsec=frontcover&img=1&zoom=1`}
-                imageHeight={60}
-                external={!book.notesSlug}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-      <FavouriteAlbums />
-    </div>
   </main>
 </Layout>
+
+<script>
+  // People who ask for less motion get the still picture.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document
+      .querySelectorAll<HTMLVideoElement>("video[data-clip]")
+      .forEach((video) => {
+        video.removeAttribute("autoplay");
+        video.pause();
+      });
+  }
+</script>

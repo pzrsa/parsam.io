@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  as?: "h2" | "p";
+  class?: string;
+}
+
+const { id, as: Tag = "h2" } = Astro.props;
+---
+
+<Tag
+  id={id}
+  class:list={[
+    "flex items-center gap-3 label font-normal text-muted",
+    Astro.props.class,
+  ]}
+>
+  <span><slot /></span>
+  <span aria-hidden="true" class="label-line"></span>
+</Tag>
