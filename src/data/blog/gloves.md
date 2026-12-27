@@ -209,4 +209,4 @@ But it proved that the mapping worked well enough on physical hardware to collec
 
 Rokoko also recently posted [a video which features me](https://lnkd.in/p/d8Jh5sa9) using the setup, which was pretty cool to see.
 
-I plan to open-source the reusable parts of the teleoperation stack once I’ve cleaned them up and worked through the release details. If you want to know when that happens, you can [follow me on X](https://x.com/parsamesg?_intent=follow) or [subscribe to my newsletter](https://parsam.substack.com/subscribe).
+I plan to open-source the reusable parts of the teleoperation stack once I’ve cleaned them up and worked through the release details. If you want to know when that happens, you can [follow me on X](https://x.com/intent/follow?screen_name=parsamesg) or [subscribe to my newsletter](https://parsam.substack.com/subscribe).
