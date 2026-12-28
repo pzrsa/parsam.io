@@ -1,0 +1,43 @@
+---
+// The footer's thin line with a song in it, like the section labels:
+// "now playing Song, Artist ----", or "last played" when nothing is on.
+// If Spotify doesn't answer, it is the plain line.
+interface Song {
+  title: string;
+  artists: string[];
+  songUrl: string;
+}
+
+const get = async <T,>(path: string): Promise<T | null> => {
+  try {
+    const res = await fetch(new URL(path, Astro.url));
+    return res.ok ? await res.json<T>() : null;
+  } catch {
+    return null;
+  }
+};
+
+const current = await get<Song & { isPlaying: boolean }>("/api/now-playing");
+const playing = Boolean(current?.isPlaying && current.title);
+const song = playing
+  ? current
+  : (await get<{ tracks: Song[] }>("/api/recently-played"))?.tracks[0];
+---
+
+<div class="mb-2 flex h-5 items-center gap-3">
+  {
+    song && (
+      <p class="min-w-0 truncate text-muted">
+        {playing ? "now playing" : "last played"}{" "}
+        <a
+          href={song.songUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-normal no-underline hover:underline focus-visible:underline focus-visible:outline-none"
+          >{song.title}</a
+        >{song.artists[0] && `, ${song.artists[0]}`}
+      </p>
+    )
+  }
+  <span aria-hidden="true" class="label-line min-w-6"></span>
+</div>

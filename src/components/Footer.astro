@@ -1,4 +1,6 @@
 ---
+import FooterSong from "./FooterSong.astro";
+
 const links = [
   ["email", "mailto:parsa@mesgarha.com"],
   ["X", "https://x.com/intent/follow?screen_name=parsamesg"],
@@ -6,10 +8,23 @@ const links = [
   ["linkedin", "https://www.linkedin.com/in/parsamesgarha"],
   ["youtube", "https://www.youtube.com/@parsamesg"],
 ];
+
+const home = Astro.url.pathname === "/";
 ---
 
 <footer class="mt-14 label">
-  <div aria-hidden="true" class="mb-4 h-px bg-foreground/18"></div>
+  {
+    home ? (
+      <FooterSong server:defer>
+        {/* The plain line, at the same height, until the song arrives. */}
+        <div slot="fallback" class="mb-2 flex h-5 items-center">
+          <span aria-hidden="true" class="label-line" />
+        </div>
+      </FooterSong>
+    ) : (
+      <div aria-hidden="true" class="mb-4 h-px bg-foreground/18" />
+    )
+  }
   <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
     <ul class="flex flex-wrap gap-x-4 gap-y-1">
       {

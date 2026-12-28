@@ -26,6 +26,7 @@ export const GET: APIRoute = async () => {
   const tracks = data.items.map((item: any) => ({
     title: item.track.name,
     artist: item.track.artists.map((a: { name: string }) => a.name).join(", "),
+    artists: item.track.artists.map((a: { name: string }) => a.name),
     album: item.track.album.name,
     albumImageUrl: item.track.album.images[0]?.url,
     songUrl: item.track.external_urls.spotify,
